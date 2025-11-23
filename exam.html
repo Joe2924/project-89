@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔥 امتحان حساب مثلثات شامل 🔥</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f0f4f8; color: #1f2937; }
+        .exam-container { max-width: 900px; margin: 20px auto; padding: 15px; background-color: white; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .question-card { padding: 15px; margin-bottom: 20px; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .mcq-option { padding: 10px; border: 2px solid #d1d5db; border-radius: 8px; margin-top: 8px; cursor: pointer; transition: all 0.2s; background-color: #f9fafb; font-size: 0.9rem; }
+        .mcq-option:hover { background-color: #e5e7eb; border-color: #93c5fd; }
+        .mcq-option.correct { background-color: #d1fae5; border-color: #10b981; font-weight: bold; }
+        .mcq-option.incorrect { background-color: #fee2e2; border-color: #ef4444; font-weight: bold; }
+        .results { padding: 15px; border-radius: 10px; text-align: center; font-size: 1.2rem; font-weight: bold; margin-top: 20px; }
+        .check-btn { background-color: #f97316; color: white; padding: 10px 20px; border-radius: 10px; font-weight: bold; transition: background-color 0.3s; font-size: 1.1rem; }
+        .check-btn:hover { background-color: #ea580c; }
+        
+        /* Mobile Specific Adjustments */
+        @media (max-width: 640px) {
+            .exam-container { margin: 10px auto; padding: 10px; }
+            .check-btn { width: 100%; font-size: 1rem; }
+            header h1 { font-size: 2rem; }
+            .mcq-option { padding: 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="exam-container">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl md:text-4xl font-black text-red-600 mb-2">🔥 امتحان حساب مثلثات شامل (أسلوب المعاصر) 🔥</h1>
+            <p class="text-lg text-gray-600">اختبر معلوماتك في منهج حساب المثلثات بالكامل (10 أسئلة)</p>
+        </header>
+
+        <div id="exam-questions">
+            </div>
+
+        <div class="text-center mt-8">
+            <button onclick="submitExam()" id="submit-btn" class="check-btn">
+                ✔ إرسال الإجابات والتحقق من النتيجة
+            </button>
+        </div>
+
+        <div id="results-display" class="results hidden">
+            </div>
+    </div>
+
+    <script>
+        // مصفوفة الأسئلة للامتحان الشامل (تم تنظيفها)
+        const fullExamQuestions = [
+            { q:'الزاوية التي قياسها **65 درجة** في الوضع القياسي تكافئ الزاوية التي قياسها:', opts:['-295 درجة','295 درجة','425 درجة','300 درجة'], a:0 },
+            { q:'الزاوية التي قياسها **4 باي على 5** راديان بالقياس الستيني هي:', opts:['144 درجة','72 درجة','120 درجة','240 درجة'], a:0 },
+            { q:'إذا كان طول القوس **8 سم** ونصف القطر **4 سم**، فإن قياس الزاوية المركزية بالراديان هو:', opts:['2 راديان','باي راديان','4 راديان','2 باي راديان'], a:0 },
+            { q:'إذا كان الضلع النهائي لزاوية ثيتا يمر بالنقطة (-3/5, 4/5)، فإن **ظل** الزاوية (ظا) تساوي:', opts:['4/3','3/4','1','-4/3'], a:3 },
+            { q:'قيمة **1 - (1 على قا تربيع ثيتا)** تساوي:', opts:['جتا تربيع ثيتا','جا تربيع ثيتا','ظا تربيع ثيتا','قتا تربيع ثيتا'], a:1 },
+            { q:'إذا كانت **ظا الزاوية = 1** حيث تنتمي الزاوية للفترة **من 180 درجة إلى 270 درجة**، فإن الزاوية ثيتا تساوي:', opts:['45 درجة','135 درجة','225 درجة','315 درجة'], a:2 },
+            { q:'قيمة **جا (270 درجة - ثيتا)** هي:', opts:['جا ثيتا','جتا ثيتا','- جا ثيتا','- جتا ثيتا'], a:3 },
+            { q:'دورة الدالة **y = جتا (x على 3)** هي:', opts:['360 درجة','180 درجة','540 درجة','1080 درجة'], a:3 },
+            { q:'الدالة الموجبة في الربع الثالث هي:', opts:['جيب (جا)','جيب التمام (جتا)','الظل (ظا)','القاطع (قا)'], a:2 },
+            { q:'إذا كان **جا الزاوية = - جذر 3 على 2** و **جتا الزاوية موجب**، فإن الزاوية ثيتا تقع في الربع:', opts:['الأول','الثاني','الثالث','الرابع'], a:3 },
+        ];
+
+        let userAnswers = new Array(fullExamQuestions.length).fill(null);
+
+        function displayQuestions() {
+            const container = document.getElementById('exam-questions');
+            let html = '';
+            fullExamQuestions.forEach((qItem, index) => {
+                html += `<div class="question-card" data-question-index="${index}">
+                            <p class="font-bold mb-3 text-lg text-blue-800">${index + 1}. ${qItem.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">`;
+                qItem.opts.forEach((option, optIndex) => {
+                    html += `<div class="mcq-option" 
+                                onclick="selectOption(this, ${index}, ${optIndex})">
+                                ${String.fromCharCode(65 + optIndex)}. ${option}
+                            </div>`;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function selectOption(selectedElement, qIndex, optIndex) {
+            userAnswers[qIndex] = optIndex;
+            const options = selectedElement.parentNode.children;
+            // إزالة التحديد من باقي الخيارات
+            Array.from(options).forEach(opt => opt.style.backgroundColor = '#f9fafb');
+            // تحديد الخيار الحالي
+            selectedElement.style.backgroundColor = '#dbeafe'; 
+        }
+
+        function submitExam() {
+            let correctCount = 0;
+            const questions = document.querySelectorAll('.question-card');
+
+            questions.forEach((qCard, index) => {
+                const questionData = fullExamQuestions[index];
+                const selectedAnswer = userAnswers[index];
+                const correctAnswer = questionData.a;
+                const options = qCard.querySelectorAll('.mcq-option');
+
+                options.forEach((opt, optIndex) => {
+                    opt.style.backgroundColor = '';
+                    opt.classList.remove('correct', 'incorrect');
+                    opt.onclick = null; // تعطيل النقر
+
+                    if (optIndex === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (optIndex === selectedAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedAnswer === correctAnswer) {
+                    correctCount++;
+                }
+            });
+
+            const totalQuestions = fullExamQuestions.length;
+            const scorePercentage = (correctCount / totalQuestions) * 100;
+
+            const resultsDiv = document.getElementById('results-display');
+            resultsDiv.classList.remove('hidden');
+
+            let message = '';
+            if (scorePercentage === 100) {
+                message = `ممتاز يا يوسف! 🔥 النتيجة النهائية: ${correctCount}/${totalQuestions} (100%) - أنت جاهز للامتحان!`;
+                resultsDiv.style.backgroundColor = '#d1fae5';
+                resultsDiv.style.color = '#059669';
+            } else if (scorePercentage >= 70) {
+                message = `جيد جداً! ⭐ النتيجة النهائية: ${correctCount}/${totalQuestions} - تحتاج لبعض المراجعة.`;
+                resultsDiv.style.backgroundColor = '#fef3c7';
+                resultsDiv.style.color = '#d97706';
+            } else {
+                message = `تحتاج لمراجعة قوية 🧠 النتيجة النهائية: ${correctCount}/${totalQuestions} - ارجع لشروحات الدروس.`;
+                resultsDiv.style.backgroundColor = '#fee2e2';
+                resultsDiv.style.color = '#dc2626';
+            }
+
+            resultsDiv.innerHTML = message;
+            document.getElementById('submit-btn').classList.add('hidden'); 
+        }
+
+        window.onload = displayQuestions;
+    </script>
+
+</body>
+</html>

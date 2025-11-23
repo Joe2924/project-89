@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🏆 منصة الترايغونوميتري الفاخرة - يوسف سعد 2192 🏆</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* BASE STYLES & FONT */
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        
+        /* DARK MODE */
+        body.dark { background-color: #1f2937; color: white; }
+        body.dark .bg-white { background-color: #374151; }
+        body.dark .text-gray-900 { color: #f9fafb; }
+        body.dark .mcq-option:hover { background-color: #4b5563; }
+        body.dark .mcq-option.correct { background-color: #10b981; border-color: #059669; color: white; }
+        body.dark .mcq-option.incorrect { background-color: #ef4444; border-color: #dc2626; color: white; }
+        body.dark .bg-gray-50 { background-color: #1f2937; }
+
+        /* General Fixes */
+        .lesson-btn { padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+        #main-header { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+        #main-header .nav { flex-wrap: wrap; justify-content: flex-start; gap: 5px; }
+        .premium-card { transition: all 0.4s ease-in-out; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border: 2px solid #e5e7eb; }
+        .premium-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: 0 15px 35px rgba(0,0,0,0.25); border-color: #fca311; }
+        .video-btn { padding: 6px 12px; background-color: #facc15; color: #1e3a8a; font-weight: bold; border-radius: 8px; transition: all 0.3s; display: block; margin: 6px 0; text-align: center; }
+        .video-btn:hover { background-color: #eab308; color: #1e40af; }
+
+        /* MCQ Style */
+        .mcq-option { padding: 10px; border: 2px solid #d1d5db; border-radius: 8px; margin-top: 8px; cursor: pointer; transition: all 0.2s; background-color: #f9fafb; font-size: 0.9rem; }
+        .mcq-option:hover { background-color: #e5e7eb; border-color: #93c5fd; }
+        .mcq-option.correct { background-color: #10b981; border-color: #059669; color: white; font-weight: bold; }
+        .mcq-option.incorrect { background-color: #ef4444; border-color: #dc2626; color: white; font-weight: bold; }
+
+
+        /* RESPONSIVENESS FOR SMALL SCREENS */
+        @media (max-width: 768px) {
+            .exam-btn-mobile { width: 100%; margin-top: 10px; }
+            #main-header { padding: 10px; }
+            #main-header h1 { font-size: 1.5rem; }
+            #main-header .countdown-timer { font-size: 0.75rem; }
+            .lesson-btn { padding: 4px 8px; font-size: 12px; }
+            .md\:col-span-3, .md\:col-span-1 { grid-column: span 4 / span 4; } /* Full width for content and videos */
+            .p-10 { padding: 1.5rem; } /* Reduce padding */
+            .premium-card .grid-cols-3 { grid-template-columns: 1fr; } /* Stack conversion tool */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+
+    <div id="welcome-screen" class="fixed inset-0 bg-gradient-to-br from-blue-700 to-indigo-500 flex items-center justify-center flex-col text-white text-center z-[100] p-10 transition-opacity duration-1000">
+        <h1 class="text-4xl sm:text-6xl font-black mb-4 animate-pulse">🌟 منصة الترايغونوميتري برو 🌟</h1>
+        <div class="bg-white/20 p-3 rounded-lg mb-8 text-lg font-bold">
+            <p>للطالب: <span class="text-yellow-300">يوسف محمد إبراهيم سعد</span></p>
+            <p>الكود: <span class="text-yellow-300">2192</span></p>
+        </div>
+        <p class="text-xl sm:text-2xl mb-12 font-light">محتوى عالي الجودة مُصمَّم للتميز في أولى ثانوي</p>
+        
+        <div class="flex flex-col sm:flex-row gap-6">
+            <button onclick="startSite()" class="px-8 py-4 bg-yellow-400 text-blue-800 rounded-2xl font-black text-xl sm:text-2xl shadow-2xl hover:scale-105 transition-all duration-300">
+                📚 انطلق في المراجعة
+            </button>
+            <a href="exam.html" class="px-8 py-4 bg-red-600 text-white rounded-2xl font-black text-xl sm:text-2xl shadow-2xl hover:bg-red-700 hover:scale-105 transition-all duration-300 flex items-center justify-center exam-btn-mobile">
+                🔥 امتحان حساب مثلثات شامل 🔥
+            </a>
+        </div>
+    </div>
+
+    <header id="main-header" class="hidden bg-white dark:bg-gray-800 sticky-header p-4 top-0 z-40">
+        <div class="flex justify-between items-center w-full">
+            <h1 class="text-2xl font-extrabold text-blue-700 dark:text-yellow-400">📘 حساب المثلثات</h1>
+            <div class="flex items-center gap-4">
+                <div class="countdown-timer text-xs sm:text-sm bg-red-100 text-red-700 dark:bg-red-700 dark:text-red-100 p-2 rounded-lg font-bold">
+                    ⏰ تبقى للامتحان: <span id="countdown">...</span>
+                </div>
+            </div>
+        </div>
+        <nav class="flex gap-2 text-sm font-bold items-center w-full nav">
+            <button onclick="loadLesson('directed-angle')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 1</button>
+            <button onclick="loadLesson('degree-radian')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 2</button>
+            <button onclick="loadLesson('trig-functions')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 3</button>
+            <button onclick="loadLesson('related-angles')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 4</button>
+            <button onclick="loadLesson('graphs')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 5</button>
+            <button onclick="loadLesson('inverse')" class="lesson-btn bg-gray-200 dark:bg-gray-600 text-blue-700 dark:text-yellow-400 hover:bg-blue-700 hover:text-white">الدرس 6</button>
+            <button id="theme-toggle" class="btn secondary px-3 py-1 text-xs sm:text-sm">🌙 تبديل الثيم</button>
+        </nav>
+    </header>
+
+    <main class="p-4 md:p-10">
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8">
+            <div id="lesson-container" class="col-span-full md:col-span-3 hidden bg-white dark:bg-gray-700 rounded-xl md:rounded-3xl shadow-xl p-4 md:p-8 border-4 border-indigo-200 dark:border-yellow-400"></div>
+
+            <div id="video-list" class="bg-white dark:bg-gray-700 p-4 rounded-xl shadow-lg border border-blue-200 dark:border-yellow-400 col-span-full md:col-span-1 hidden">
+                <h2 class="text-xl font-bold text-blue-700 dark:text-yellow-300 mb-4">📺 فيديوهات مساعدة للدرس</h2>
+                <div id="videos" class="min-h-[100px] text-gray-500 dark:text-gray-200 text-sm">
+                    الرجاء اختيار درس لعرض الروابط.
+                </div>
+            </div>
+
+            <div class="premium-card bg-yellow-50 dark:bg-gray-800 rounded-xl shadow-xl p-4 md:p-6 border-4 border-yellow-500 dark:border-yellow-400 col-span-full mt-4">
+                <h2 class="text-xl md:text-3xl font-extrabold text-yellow-800 dark:text-yellow-300 mb-4">🛠️ الأداة التفاعلية: محول القياسات الثنائي</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div>
+                        <label for="degree" class="block mb-2 font-medium text-gray-700 dark:text-gray-200 text-sm md:text-base">القياس الستيني (درجة):</label>
+                        <input type="number" id="degree" placeholder="أدخل الدرجات..." class="w-full p-2 border border-gray-300 rounded-lg text-base md:text-lg text-right dark:bg-gray-600 dark:text-white">
+                        <button onclick="convertToRadian()" class="bg-green-600 text-white py-2 mt-4 rounded-lg font-bold hover:bg-green-700 w-full transition text-sm">⟲ حوّل إلى دائري</button>
+                    </div>
+                    <div class="flex items-center justify-center text-2xl md:text-4xl font-black text-gray-400 dark:text-gray-300">↔️</div>
+                    <div>
+                        <label for="radian" class="block mb-2 font-medium text-gray-700 dark:text-gray-200 text-sm md:text-base">القياس الدائري (راديان):</label>
+                        <input type="text" id="radian" placeholder="يظهر الراديان..." class="w-full p-2 border border-gray-300 rounded-lg text-base md:text-lg text-right dark:bg-gray-600 dark:text-white" readonly>
+                        <button onclick="convertToDegree()" class="bg-red-600 text-white py-2 mt-4 rounded-lg font-bold hover:bg-red-700 w-full transition text-sm">⟳ حوّل إلى ستيني</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center mt-12 py-4 bg-gray-800 text-gray-400">
+        <p class="text-xs md:text-sm">✨ منصة Triangle Power Pro. مصممة خصيصاً للطالب: يوسف سعد (كود: 2192). ✨</p>
+    </footer>
+
+    <script>
+        const PI = 3.1415926535; // تم تبسيط قيمة باي
+
+        function renderMCQ(mcqArray, container) {
+            let html = '<div class="mt-6 md:mt-8 pt-4 md:pt-6 border-t border-indigo-200 dark:border-yellow-400"><h3 class="text-xl md:text-2xl font-extrabold text-red-600 dark:text-red-400 mb-4">🧠 اختبر نفسك على الدرس (أسلوب المعاصر)</h3>';
+            mcqArray.forEach((qItem, index) => {
+                html += `<div class="mb-4 md:mb-6 p-3 md:p-4 border border-gray-200 rounded-lg shadow-md bg-gray-50 dark:bg-gray-600">
+                            <p class="font-bold mb-3 text-base md:text-lg">${index + 1}. ${qItem.q}</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-3" id="q-${index}">`;
+                qItem.opts.forEach((option, optIndex) => {
+                    html += `<div class="mcq-option" 
+                                onclick="checkAnswer(this, ${qItem.a})">
+                                ${String.fromCharCode(65 + optIndex)}. ${option}
+                            </div>`;
+                });
+                html += `</div></div>`;
+            });
+            html += '</div>';
+            container.innerHTML += html;
+        }
+
+        function checkAnswer(selectedElement, correctAnswerIndex) {
+            const optionsContainer = selectedElement.parentNode;
+            const options = optionsContainer.children;
+            
+            // إلغاء تفعيل النقر على جميع الخيارات بعد اختيار واحد
+            Array.from(options).forEach(opt => opt.onclick = null);
+
+            // تحديد الإجابة الصحيحة والخاطئة
+            Array.from(options).forEach((opt, index) => {
+                if (index === correctAnswerIndex) {
+                    opt.classList.add('correct');
+                } else if (opt === selectedElement) {
+                    opt.classList.add('incorrect');
+                }
+            });
+        }
+        
+        // ===== بيانات الدروس (تم التنظيف الكامل) =====
+        const lessonData = {
+            "directed-angle": {
+                title:'الدرس 1: الزاوية الموجهة',
+                content: `<p class="mb-4 text-lg">الزاوية الموجهة هي زاوية لها اتجاه (موجب أو سالب). يتم تحديدها بضلع ابتدائي (ثابت) وضلع نهائي (متحرك).</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">1. الوضع القياسي للزاوية:</h3><ul class="list-disc list-inside space-y-2 mr-6 text-md"><li>**الرأس** هو نقطة الأصل (0, 0).</li><li>**الضلع الابتدائي** ينطبق على الاتجاه **الموجب لمحور السينات** 
+
+[Image of angle in standard position]
+.</li></ul><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">2. تحديد الإشارة:</h3><ul class="list-disc list-inside space-y-2 mr-6 text-md"><li>إذا كان الدوران **عكس عقارب الساعة** تكون الزاوية **موجبة** (+).</li><li>إذا كان الدوران **مع عقارب الساعة** تكون الزاوية **سالبة** (-).</li></ul><p class="mt-4 font-bold text-red-600 dark:text-red-400">لإيجاد الزاوية القياسية المكافئة: أضف أو اطرح مضاعفات **360 درجة** (دورات كاملة).</p>`,
+                mcq:[
+                    {q:'الزاوية التي قياسها **940 درجة** تقع في الربع:', opts:['الأول','الثاني','الثالث','الرابع'], a:2},
+                    {q:'أصغر قياس موجب للزاوية التي قياسها **-60 درجة** هو:', opts:['60 درجة','120 درجة','240 درجة','300 درجة'], a:3},
+                    {q:'الزاوية التي قياسها **-750 درجة** تكافئ:', opts:['-330 درجة','30 درجة','330 درجة','30 درجة'], a:2},
+                    {q:'الضلع النهائي للزاوية التي قياسها **90 درجة** يقع على:', opts:['محور السينات الموجب','محور الصادات الموجب','محور السينات السالب','محور الصادات السالب'], a:1},
+                    {q:'الزاوية **145 درجة** تقع في الربع:', opts:['الأول','الثاني','الثالث','الرابع'], a:1}
+                ]
+            },
+            "degree-radian": {
+                title:'الدرس 2: القياس الستيني والدائري',
+                content: `<p class="mb-4 text-lg">هناك نوعان أساسيان للقياس:</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">1. القياس الستيني (بالدرجات):</h3><p>القياس المتعارف عليه. الدورة الكاملة هي **360 درجة**، والزاوية القائمة **90 درجة**.</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">2. القياس الدائري (بالراديان):</h3><p>يستخدم **باي ($\pi$)** كوحدة. الدورة الكاملة هي **2 باي** راديان.</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">3. قانون التحويل:</h3><p>القاعدة الأساسية لتحويل القياسات هي:</p><p class="text-center font-mono text-xl p-3 bg-gray-100 dark:bg-gray-600 rounded-lg">الدرجات على 180 = الراديان على باي</p><p class="mt-4">حيث **الدرجات** هو القياس الستيني، و **الراديان** هو القياس الدائري. تذكر: **180 درجة** تساوي **باي** راديان.</p>`,
+                mcq:[
+                    {q:'القياس الدائري للزاوية **150 درجة** هو:', opts:['باي على 6','2 باي على 3','3 باي على 4','5 باي على 6'], a:3},
+                    {q:'القياس الستيني لزاوية مركزية قياسها **3 باي على 4** راديان هو:', opts:['120 درجة','125 درجة','135 درجة','150 درجة'], a:2},
+                    {q:'في دائرة نصف قطرها 6 سم، طول القوس المقابل لزاوية مركزية **60 درجة** يساوي:', opts:['2 باي سم','باي سم','6 باي سم','3 باي سم'], a:0},
+                    {q:'إذا كان طول قوس في دائرة يساوي **الثلث** من محيطها، فإن قياس زاويتها المركزية بالراديان هو:', opts:['2 باي على 3','باي على 3','باي على 6','4 باي على 3'], a:0},
+                    {q:'إذا كان طول القوس **5 باي** سم ونصف القطر **15** سم، فإن القياس الدائري للزاوية يساوي:', opts:['باي على 6','باي على 4','باي على 3','5 باي على 6'], a:2}
+                ]
+            },
+            "trig-functions": {
+                title:'الدرس 3: الدوال المثلثية والمتطابقات (أسلوب المعاصر)',
+                content: `<p class="mb-4 text-lg">تعريف الدوال المثلثية يعتمد على المثلث القائم:</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">القوانين الأساسية:</h3><ul class="list-disc list-inside space-y-2 mr-6 text-md"><li>**جيب الزاوية (جا)**: المقابل على الوتر</li><li>**جيب التمام (جتا)**: المجاور على الوتر</li><li>**ظل الزاوية (ظا)**: المقابل على المجاور</li></ul><p class="mt-4 text-lg font-bold">المتطابقة الأساسية (المتطابقة الفيثاغورية):</p><p class="text-center font-mono text-xl p-3 bg-yellow-100 dark:bg-yellow-900 rounded-lg">جا تربيع الزاوية + جتا تربيع الزاوية = 1</p><p class="mt-4 text-lg font-bold">الظل:</p><p class="text-center font-mono text-xl p-3 bg-yellow-100 dark:bg-yellow-900 rounded-lg">ظل الزاوية = جيب الزاوية على جيب تمام الزاوية</p>`,
+                mcq:[
+                    {q:'قيمة **1 - جتا تربيع 37 درجة** تساوي:', opts:['1','جتا تربيع 37 درجة','2','جا تربيع 37 درجة'], a:3},
+                    {q:'إذا قطع الضلع النهائي دائرة الوحدة في (س, -0.6) حيث س موجبة، فإن س تساوي:', opts:['0.6','0.8','1','0.4'], a:1},
+                    {q:'حاصل ضرب **ظا الزاوية × جتا الزاوية** يساوي:', opts:['جا الزاوية','جتا الزاوية','قا الزاوية','1'], a:0},
+                    {q:'قيمة **5 جا تربيع 30 درجة + 5 جتا تربيع 30 درجة** تساوي:', opts:['1','5','10','25'], a:1},
+                    {q:'حاصل ضرب **قا الزاوية × جتا الزاوية** يساوي:', opts:['جا الزاوية','ظا الزاوية','ظتا الزاوية','1'], a:3}
+                ]
+            },
+            "related-angles": {
+                title:'الدرس 4: الزوايا المنتسبة',
+                content: `<p class="mb-4 text-lg">هي الزوايا التي تُعبر عن الدوال المثلثية بزوايا حادة. نستخدم قاعدة الإشارات 
+
+[Image of the four quadrants and the ASTC rule]
+ لتحديد الربع والإشارة:</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">قاعدة الإشارات (كل جبار ظالم...):</h3><table class="w-full mt-3 text-center border border-gray-300 dark:border-gray-500"><thead><tr class="bg-blue-100 dark:bg-blue-800"><th>الربع</th><th>الدوال الموجبة</th><th>صيغة الزاوية</th></tr></thead><tbody><tr><td>الأول</td><td>الكل</td><td>الزاوية ألفا</td></tr><tr><td>الثاني</td><td>الجا</td><td>180 درجة - الزاوية ألفا</td></tr><tr><td>الثالث</td><td>الظا</td><td>180 درجة + الزاوية ألفا</td></tr><tr><td>الرابع</td><td>الجتا</td><td>360 درجة - الزاوية ألفا</td></tr></tbody></table><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">ملاحظة هامة:</h3><p class="font-bold">زوايا **180 درجة** و **360 درجة** **لا تُغير** اسم الدالة.</p><p class="font-bold">زوايا **90 درجة** و **270 درجة** **تتحول إلى** اسم الدالة (جا تتحول إلى جتا).</p><p class="mt-4 p-3 bg-red-100 dark:bg-red-900 border-l-4 border-red-500 dark:border-red-400">مثال: إذا كانت **قيمة الجيب (جا) للزاوية تساوي -0.5**. الجيب سالب في الربع الثالث والرابع. الزاوية المرجعية **ألفا = 30 درجة**.<br>الربع الثالث: 180 درجة + 30 درجة = 210 درجة.<br>الربع الرابع: 360 درجة - 30 درجة = 330 درجة.</p>`,
+                mcq:[
+                    {q:'**جا (90 درجة + الزاوية ثيتا)** يساوي:', opts:['جا ثيتا','- جا ثيتا','جتا ثيتا','- جتا ثيتا'], a:2},
+                    {q:'**جتا (270 درجة - الزاوية ثيتا)** يساوي:', opts:['- جا ثيتا','جا ثيتا','جتا ثيتا','- جتا ثيتا'], a:0},
+                    {q:'قيمة **ظا (225 درجة)** هي:', opts:['جذر 3','- جذر 3','0','1'], a:3},
+                    {q:'قيمة **ظا (300 درجة)** هي:', opts:['1 على جذر 3','- جذر 3','جذر 3','-1'], a:1},
+                    {q:'**قا (180 درجة - 60 درجة)** يساوي:', opts:['-2','2','1/2','-1/2'], a:0}
+                ]
+            },
+            "graphs": {
+                title:'الدرس 5: التمثيل البياني للدوال',
+                content: `<p class="mb-4 text-lg">التمثيل البياني للدوال المثلثية (خاصة **الجا** و **الجتا**) يكون على شكل موجات متكررة.</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">خصائص الجا والجتا:</h3><ul class="list-disc list-inside space-y-2 mr-6 text-md"><li>**المدى**: هو الفترة **[ - السعة , السعة ]**. للدوال الأساسية هو [-1, 1].</li><li>**الدورة**: هي طول الفترة التي تتكرر فيها الدالة. للدوال الأساسية **360 درجة** أو **2 باي**.</li></ul><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">خصائص الظا:</h3><ul class="list-disc list-inside space-y-2 mr-6 text-md"><li>**المدى**: جميع الأعداد الحقيقية.</li><li>**الدورة**: **180 درجة** أو **باي**.</li></ul>`,
+                mcq:[
+                    {q:'مدى الدالة **f(x) = 4 جا (3x)** هو:', opts:['[-1, 1]','[-3, 3]','[-4, 4]','[-2, 2]'], a:2},
+                    {q:'القيمة العظمى للدالة **y = 3 جتا (2x)** هي:', opts:['1','2','-3','3'], a:3},
+                    {q:'دورة الدالة **y = ظا (x/2)** هي:', opts:['2 باي','باي','4 باي','باي على 2'], a:0},
+                    {q:'القيمة الصغرى للدالة **f(x) = 2 جا x - 1** هي:', opts:['-3','1','0','-1'], a:0},
+                    {q:'مدى الدالة **f(x) = 5 جتا x** هو:', opts:['[-1, 1]','[-5, 5]','[0, 5]','[-5, 0]'], a:1}
+                ]
+            },
+            "inverse": {
+                title:'الدرس 6: حل المعادلات المثلثية (إيجاد الزاوية)',
+                content: `<p class="mb-4 text-lg">لحساب الزاوية **ثيتا** نستخدم الخطوات التالية:</p><h3 class="text-xl font-bold text-indigo-700 dark:text-indigo-400 mt-4 mb-2">الخطوات:</h3><ol class="list-decimal list-inside space-y-2 mr-6 text-md"><li>**تحديد الزاوية المرجعية ألفا**: استخدم القيمة المطلقة للنسبة لإيجاد الزاوية الحادة **ألفا**.</li><li>**تحديد الأرباع**: استخدم قاعدة الإشارات (CAST) لتحديد الأرباع التي تكون فيها النسبة بنفس الإشارة.</li><li>**إيجاد الزاوية ثيتا**: اتبع قوانين الزوايا المنتسبة للربعين المحددين.</li></ol><p class="mt-4 p-3 bg-red-100 dark:bg-red-900 border-l-4 border-red-500 dark:border-red-400">مثال: إذا كانت **قيمة الجيب (جا) للزاوية ثيتا تساوي -0.5**. الجيب سالب في الربع الثالث والرابع. الزاوية المرجعية **ألفا = 30 درجة**.<br>الربع الثالث: 180 درجة + 30 درجة = 210 درجة.<br>الربع الرابع: 360 درجة - 30 درجة = 330 درجة.</p>`,
+                mcq:[
+                    {q:'إذا كانت قيمة **الجيب (جا)** للزاوية تساوي **1**، حيث تنتمي الزاوية للفترة من **0 إلى 2 باي**، فما قيمة الزاوية:', opts:['باي','2 باي','باي على 2','3 باي على 2'], a:2},
+                    {q:'إذا كانت قيمة **الظل (ظا)** للزاوية تساوي **- جذر 3**، حيث تنتمي الزاوية للفترة من **0 إلى 2 باي**، فما قيمة الزاوية:', opts:['باي على 3','باي','باي على 2','2 باي على 3 أو 5 باي على 3'], a:3},
+                    {q:'إذا كانت قيمة **جيب التمام (جتا)** للزاوية تساوي **0**، فإن الزاوية تساوي:', opts:['0 درجة و 180 درجة','90 درجة و 270 درجة','30 درجة و 150 درجة','60 درجة و 300 درجة'], a:1},
+                    {q:'مجموعة حل المعادلة **جا الزاوية = جتا الزاوية** في الفترة من **0 إلى 2 باي** هي:', opts:['باي على 4 و 5 باي على 4','باي على 4 و 3 باي على 4','باي على 2 و 3 باي على 2','باي على 3 و 4 باي على 3'], a:0},
+                    {q:'إذا كان **3 جا الزاوية + 3 = 0** فإن أصغر قيمة موجبة للزاوية هي:', opts:['90 درجة','180 درجة','270 درجة','360 درجة'], a:2}
+                ]
+            }
+        };
+
+        const lessonVideos = {
+            'directed-angle':[ {title:'شرح الوضع القياسي والإشارة (المعاصر)', url:'#'}, {title:'حل أسئلة الزوايا المتكافئة', url:'#'} ],
+            'degree-radian':[ {title:'قانون التحويل بين درجات وراديان', url:'#'}, {title:'تطبيقات على طول القوس', url:'#'} ],
+            'trig-functions':[ {title:'الدوال المثلثية ودائرة الوحدة', url:'#'}, {title:'المتطابقات الأساسية وشرحها', url:'#'} ],
+            'related-angles':[ {title:'قاعدة الإشارات (CAST) والمنتسبة', url:'#'}, {title:'أمثلة على التغيير وعدم التغيير', url:'#'} ],
+            'graphs':[ {title:'شرح السعة والمدى (جا, جتا)', url:'#'}, {title:'التمثيل البياني للظل وخطوط التقارب', url:'#'} ],
+            'inverse':[ {title:'خطوات حل المعادلات المثلثية', url:'#'}, {title:'إيجاد جميع الحلول في الفترة', url:'#'} ]
+        };
+
+        // ===== Functions (تم تعديل دوال التحويل لتناسب النص العربي) =====
+        function startSite(){ 
+            document.getElementById('welcome-screen').classList.add('opacity-0'); 
+            setTimeout(()=>{
+                document.getElementById('welcome-screen').classList.add('hidden'); 
+                document.getElementById('main-header').classList.remove('hidden'); 
+                document.getElementById('video-list').classList.remove('hidden'); 
+                document.body.classList.remove('overflow-hidden');
+            },500);
+        }
+
+        function loadLesson(name){ 
+            const L = lessonData[name]; 
+            if(!L) return; 
+            const container = document.getElementById('lesson-container'); 
+            container.classList.remove('hidden'); 
+            
+            container.innerHTML = `<h2 class="text-2xl md:text-3xl font-bold mb-4 text-blue-800 dark:text-yellow-300">✅ ${L.title}</h2>${L.content}`;
+            
+            renderMCQ(L.mcq, container);
+
+            const videosDiv = document.getElementById('videos');
+            videosDiv.innerHTML = '';
+            (lessonVideos[name] || []).forEach(v=>{
+                videosDiv.innerHTML += `<a href="${v.url}" target="_blank" class="video-btn px-2 py-1 text-sm">🌐 ${v.title}</a>`;
+            });
+        }
+
+        function convertToRadian(){ 
+            const deg=parseFloat(document.getElementById('degree').value); 
+            if(isNaN(deg)){ document.getElementById('radian').value='أدخل رقمًا'; return; } 
+            document.getElementById('radian').value=(deg*PI/180).toFixed(4)+' راديان';
+        }
+
+        function convertToDegree(){ 
+            const radValue = document.getElementById('radian').value.replace(' راديان','').replace(' rad','');
+            let rad;
+
+            if (radValue.includes('باي') || radValue.includes('pi') || radValue.includes('π')) {
+                const parts = radValue.split(/[بايpiπ]/);
+                let coefficient = parseFloat(parts[0]) || 1;
+                if (radValue.startsWith('-')) coefficient = -1; 
+                rad = coefficient * PI;
+            } else {
+                rad = parseFloat(radValue);
+            }
+
+            if(isNaN(rad)){ document.getElementById('degree').value='أدخل رقمًا أو تعبير الباي'; return; } 
+            document.getElementById('degree').value=(rad*180/PI).toFixed(4)+' درجة';
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', ()=>{
+            document.body.classList.toggle('dark');
+        });
+
+        // ===== Countdown =====
+        const EXAM_DATE = new Date("2026-06-01T09:00:00").getTime(); 
+        function updateCountdown(){ 
+            const now = new Date().getTime();
+            const distance = EXAM_DATE - now; 
+            if(distance<0){ document.getElementById('countdown').innerHTML='انتهى الامتحان!'; return; }
+            const days=Math.floor(distance/(1000*60*60*24));
+            const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+            const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+            const seconds=Math.floor((distance%(1000*60))/1000);
+            document.getElementById('countdown').innerHTML=`${days} ي | ${hours} س | ${minutes} د | ${seconds} ث`;
+        }
+        setInterval(updateCountdown,1000); updateCountdown();
+    </script>
+</body>
+</html>
